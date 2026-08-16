@@ -1,0 +1,234 @@
+/* ===== Base ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0A0A12; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#F2635A, #8B7CF0); border-radius: 4px; }
+
+/* ===== Grain léger en fond (texture éditoriale, discrète) ===== */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 3px 3px;
+  opacity: 0.45;
+}
+
+/* ===== Panneaux "verre" : gardent le texte lisible par-dessus la scène 3D ===== */
+.panel-glass {
+  position: relative;
+  z-index: 10;
+  background: rgba(10, 10, 18, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 1.75rem;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.5);
+  overflow: hidden;
+}
+
+.panel-glass::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(242,99,90,0.6), rgba(139,124,240,0.6), transparent);
+}
+
+/* ===== Repli sans 3D (pas de WebGL / mouvement réduit) =====
+   Le canvas est masqué en JS ; on redonne une ambiance de fond en CSS pur. */
+body.no-3d {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(242,99,90,0.13), transparent 45%),
+    radial-gradient(circle at 85% 30%, rgba(94,234,212,0.08), transparent 40%),
+    radial-gradient(circle at 60% 80%, rgba(139,124,240,0.14), transparent 50%),
+    #0A0A12;
+}
+body.no-3d .panel-glass {
+  background: rgba(10, 10, 18, 0.4);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ===== Cartes secondaires (informations, contact) ===== */
+.panel-card {
+  background: #14121E;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-left: 2px solid #F2635A;
+  border-radius: 10px;
+  position: relative;
+}
+
+/* ===== Cartes de projets ===== */
+.quest-card {
+  background: linear-gradient(165deg, #14121E 0%, #1B1829 100%);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 1.75rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.quest-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(140deg, rgba(242,99,90,0.35), transparent 40%, rgba(94,234,212,0.25));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.quest-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(242,99,90,0.4);
+  box-shadow: 0 20px 40px -16px rgba(0,0,0,0.55);
+}
+
+.quest-card .quest-tag {
+  display: inline-block;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #0A0A12;
+  background: linear-gradient(90deg, #F2635A, #FF8A7A);
+  padding: 3px 11px;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+  font-weight: 600;
+}
+
+.quest-card .quest-status {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8B7CF0;
+  border: 1px solid rgba(139,124,240,0.4);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+/* ===== Tags (qualités / centres d'intérêt) ===== */
+.skill-tag {
+  display: inline-block;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  color: #EEEBF2;
+  background: rgba(139,124,240,0.12);
+  border: 1px solid rgba(139,124,240,0.3);
+  padding: 4px 13px;
+  border-radius: 999px;
+}
+
+/* ===== Barres de progression de compétences ===== */
+.stat-row { margin-bottom: 1.15rem; }
+
+.stat-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: #EEEBF2;
+  margin-bottom: 6px;
+}
+
+.stat-bar-track {
+  height: 7px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #8B7CF0, #5EEAD4);
+  transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ===== Timeline (parcours) ===== */
+.timeline-dot {
+  position: absolute;
+  left: -8px;
+  top: 4px;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: #0A0A12;
+  border: 2px solid #F2635A;
+  box-shadow: 0 0 10px rgba(242,99,90,0.5);
+}
+
+/* ===== Reveal on scroll (easing plus doux) ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Scroll cue (hero) ===== */
+.scroll-cue {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px; height: 40px;
+  border: 2px solid rgba(238,235,242,0.28);
+  border-radius: 12px;
+  z-index: 10;
+}
+.scroll-cue span {
+  position: absolute;
+  top: 6px; left: 50%;
+  width: 4px; height: 8px;
+  background: linear-gradient(#F2635A, #8B7CF0);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  animation: scroll-cue-move 1.6s ease-in-out infinite;
+}
+@keyframes scroll-cue-move {
+  0% { top: 6px; opacity: 1; }
+  70% { top: 20px; opacity: 0; }
+  100% { top: 6px; opacity: 0; }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .scroll-cue span, .stat-bar-fill {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Visible keyboard focus */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid #F2635A;
+  outline-offset: 2px;
+}

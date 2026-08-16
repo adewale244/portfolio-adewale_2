@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adewale Adjaoke — Développeur Full-Stack</title>
+<meta name="description" content="Portfolio d'Adewale Adjaoke, étudiant SIL et développeur full-stack à Cotonou, Bénin.">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Tailwind (CDN, sans build - parfait pour débuter) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          void: '#0A0A12',
+          panel: '#14121E',
+          panel2: '#1B1829',
+          ember: '#F2635A',
+          ember2: '#FF8A7A',
+          mystic: '#8B7CF0',
+          aurora: '#5EEAD4',
+          parchment: '#EEEBF2',
+          muted: '#8B8798',
+        },
+        fontFamily: {
+          display: ['"Marcellus"', 'serif'],
+          hud: ['"Rajdhani"', 'sans-serif'],
+          body: ['"Inter"', 'sans-serif'],
+        },
+        boxShadow: {
+          ember: '0 0 30px rgba(242,99,90,0.4)',
+          mystic: '0 0 30px rgba(139,124,240,0.35)',
+        }
+      }
+    }
+  }
+</script>
+
+<link rel="stylesheet" href="css/style.css">
+
+<!-- Three.js (moteur 3D) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body class="bg-void text-parchment font-body antialiased selection:bg-ember selection:text-void">
+
+<!-- Monde 3D (fond fixe, traversé au scroll) -->
+<canvas id="world-canvas" class="fixed inset-0 w-full h-full z-0"></canvas>
+
+<!-- Bruit / texture de fond -->
+<div class="noise-overlay"></div>
+
+<!-- NAVIGATION -->
+<header class="fixed top-0 inset-x-0 z-50 bg-void/80 backdrop-blur-md border-b border-white/5">
+  <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="#prologue" class="font-display text-lg tracking-wide text-parchment hover:text-ember transition-colors">A<span class="text-ember">.</span>ADJAOKE</a>
+
+    <ul id="nav-links" class="hidden md:flex items-center gap-8 font-hud text-sm tracking-wider uppercase text-muted">
+      <li><a data-nav href="#profil" class="hover:text-ember transition-colors">Profil</a></li>
+      <li><a data-nav href="#stats" class="hover:text-ember transition-colors">Compétences</a></li>
+      <li><a data-nav href="#quetes" class="hover:text-ember transition-colors">Projets</a></li>
+      <li><a data-nav href="#parcours" class="hover:text-ember transition-colors">Parcours</a></li>
+      <li><a data-nav href="#contact" class="px-4 py-2 rounded border border-ember/50 text-ember hover:bg-ember hover:text-void transition-colors">Contact</a></li>
+    </ul>
+
+    <button id="burger" class="md:hidden text-parchment" aria-label="Ouvrir le menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </nav>
+  <ul id="mobile-menu" class="md:hidden hidden flex-col gap-1 px-6 pb-4 font-hud text-sm uppercase tracking-wider text-muted bg-void">
+    <li><a data-nav href="#profil" class="block py-2">Profil</a></li>
+    <li><a data-nav href="#stats" class="block py-2">Compétences</a></li>
+    <li><a data-nav href="#quetes" class="block py-2">Projets</a></li>
+    <li><a data-nav href="#parcours" class="block py-2">Parcours</a></li>
+    <li><a data-nav href="#contact" class="block py-2 text-ember">Contact</a></li>
+  </ul>
+</header>
+
+<!-- HERO / PROLOGUE -->
+<section id="prologue" class="relative min-h-screen flex items-center justify-center px-6 pt-16 overflow-hidden">
+  <div class="max-w-4xl mx-auto text-center relative z-10 reveal panel-glass p-8 sm:p-12">
+    <p class="font-hud tracking-[0.35em] text-ember text-sm mb-6">CHAPITRE 00 — PROLOGUE</p>
+    <h1 class="font-display text-4xl sm:text-6xl leading-tight mb-6">
+      ADEWALE <span class="text-ember">ADJAOKE</span>
+    </h1>
+    <p class="font-hud text-xl sm:text-2xl text-mystic mb-8 tracking-wide">Développeur Full-Stack — Étudiant SIL 2ᵉ Année</p>
+    <p class="max-w-2xl mx-auto text-muted leading-relaxed mb-10">
+      Découvrir l'informatique a suffi pour que je m'y consacre entièrement. Depuis, chaque projet — web, mobile ou réseau — est une occasion de m'investir à fond.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      <a href="#quetes" class="px-7 py-3 bg-ember rounded font-hud font-semibold uppercase tracking-wider hover:shadow-ember hover:-translate-y-0.5 transition-all">Voir mes projets</a>
+      <a href="assets/CV_Adewale_Adjaoke.pdf" download class="px-7 py-3 border border-mystic text-mystic rounded font-hud font-semibold uppercase tracking-wider hover:bg-mystic hover:text-void hover:shadow-mystic transition-all">Télécharger le CV</a>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span></span>
+  </div>
+</section>
+
+<!-- CHAPITRE 01 — LE PROFIL -->
+<section id="profil" class="relative py-28 px-6">
+  <div class="max-w-5xl mx-auto panel-glass p-8 sm:p-12">
+    <p class="font-hud tracking-[0.35em] text-ember text-sm mb-3 reveal">CHAPITRE 01 — PROFIL</p>
+    <h2 class="font-display text-3xl sm:text-4xl mb-12 reveal">Qui suis-je</h2>
+
+    <div class="grid md:grid-cols-3 gap-10 items-start">
+      <div class="md:col-span-2 space-y-5 text-parchment/90 leading-relaxed reveal">
+        <p>Je suis étudiant en Licence Professionnelle <span class="text-ember">SIL (Systèmes Informatiques et Logiciels)</span> à UATM GASA-Formation, à Cotonou. Mon terrain d'action : le développement web, le développement mobile et les architectures réseau.</p>
+        <p>Découvrir l'informatique a suffi pour que je m'y consacre entièrement. Depuis, chaque projet est une occasion de m'investir à fond. Je souhaite mettre ces compétences au service d'une structure dynamique dans le cadre d'un apprentissage enrichissant.</p>
+
+        <div class="pt-4">
+          <h3 class="font-hud uppercase tracking-wider text-mystic text-sm mb-3">Qualités professionnelles</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">Travail en équipe</span>
+            <span class="skill-tag">Adaptation rapide</span>
+            <span class="skill-tag">Créativité & curiosité</span>
+            <span class="skill-tag">Rigueur documentaire</span>
+            <span class="skill-tag">Force de proposition</span>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <h3 class="font-hud uppercase tracking-wider text-mystic text-sm mb-3">Centres d'intérêt</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">Développement web</span>
+            <span class="skill-tag">Coding</span>
+            <span class="skill-tag">Basketball</span>
+            <span class="skill-tag">Musique</span>
+            <span class="skill-tag">Veille technologique</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card p-6 reveal">
+        <h3 class="font-hud uppercase tracking-wider text-mystic text-sm mb-4">Informations</h3>
+        <ul class="space-y-3 text-sm">
+          <li class="flex justify-between border-b border-white/5 pb-2"><span class="text-muted">Formation</span><span class="text-right">Licence Pro. SIL — 2ᵉ année</span></li>
+          <li class="flex justify-between border-b border-white/5 pb-2"><span class="text-muted">Établissement</span><span class="text-right">UATM GASA-Formation</span></li>
+          <li class="flex justify-between border-b border-white/5 pb-2"><span class="text-muted">Localisation</span><span>Pahou, Bénin</span></li>
+          <li class="flex justify-between border-b border-white/5 pb-2"><span class="text-muted">Langues</span><span>FR courant · EN inter.</span></li>
+          <li class="flex justify-between"><span class="text-muted">Recherche</span><span class="text-right">Stage académique</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPITRE 02 — FICHE DE STATS / COMPÉTENCES -->
+<section id="stats" class="relative py-28 px-6">
+  <div class="max-w-5xl mx-auto panel-glass p-8 sm:p-12">
+    <p class="font-hud tracking-[0.35em] text-ember text-sm mb-3 reveal">CHAPITRE 02 — COMPÉTENCES</p>
+    <h2 class="font-display text-3xl sm:text-4xl mb-12 reveal">Ce que je maîtrise</h2>
+
+    <div class="grid sm:grid-cols-2 gap-8" id="stats-grid">
+      <!-- filled by categories below -->
+    </div>
+  </div>
+</section>
+
+<!-- CHAPITRE 03 — JOURNAL DE QUÊTES / PROJETS -->
+<section id="quetes" class="relative py-28 px-6">
+  <div class="max-w-6xl mx-auto panel-glass p-8 sm:p-12">
+    <p class="font-hud tracking-[0.35em] text-ember text-sm mb-3 reveal">CHAPITRE 03 — RÉALISATIONS</p>
+    <h2 class="font-display text-3xl sm:text-4xl mb-12 reveal">Projets Académiques</h2>
+
+    <div class="grid md:grid-cols-2 gap-8" id="quests-grid">
+      <!-- filled by JS/data below -->
+    </div>
+  </div>
+</section>
+
+<!-- CHAPITRE 04 — LE PARCOURS -->
+<section id="parcours" class="relative py-28 px-6">
+  <div class="max-w-4xl mx-auto panel-glass p-8 sm:p-12">
+    <p class="font-hud tracking-[0.35em] text-ember text-sm mb-3 reveal">CHAPITRE 04 — LE PARCOURS</p>
+    <h2 class="font-display text-3xl sm:text-4xl mb-12 reveal">Formation</h2>
+
+    <ol class="relative border-l border-mystic/30 pl-8 space-y-10" id="timeline">
+      <!-- filled by JS -->
+    </ol>
+  </div>
+</section>
+
+<!-- CONTACT / FIN DE CHAPITRE -->
+<section id="contact" class="relative py-28 px-6">
+  <div class="max-w-3xl mx-auto text-center reveal panel-glass p-8 sm:p-12">
+    <p class="font-hud tracking-[0.35em] text-ember text-sm mb-3">CHAPITRE 05 — CONTACT</p>
+    <h2 class="font-display text-3xl sm:text-4xl mb-6">Travaillons Ensemble</h2>
+    <p class="text-muted mb-10 max-w-xl mx-auto">Une opportunité de stage, un projet, ou juste une question technique ? Envoie un message, je réponds vite.</p>
+
+    <div class="grid sm:grid-cols-3 gap-4 mb-10 font-hud text-sm">
+      <a href="mailto:adjaokecham@gmail.com" class="panel-card p-4 hover:border-ember/50 transition-colors">✉ adjaokecham@gmail.com</a>
+      <a href="tel:+2290148113647" class="panel-card p-4 hover:border-ember/50 transition-colors">☎ +229 01 48 11 36 47</a>
+      <span class="panel-card p-4">📍 Pahou, Bénin</span>
+    </div>
+
+    <a href="mailto:adjaokecham@gmail.com" class="inline-block px-8 py-3 bg-ember rounded font-hud font-semibold uppercase tracking-wider hover:shadow-ember hover:-translate-y-0.5 transition-all">M'envoyer un message</a>
+  </div>
+</section>
+
+<footer class="py-8 px-6 border-t border-white/5 text-center">
+  <p class="font-hud text-xs tracking-widest text-muted uppercase">© <span id="year"></span> Adewale Adjaoke — Développé avec HTML, CSS & JavaScript</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
